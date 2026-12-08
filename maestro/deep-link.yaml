@@ -1,0 +1,8 @@
+# E2E: the twist. Opening a shared link lands on that book's details screen.
+# Assumes the user is already signed in (run login.yaml first, without clearState here).
+appId: com.nethsara.pagewise
+---
+- launchApp
+- openLink: "pagewise://book/OL45804W"
+- assertVisible:
+    id: "book-details-title"

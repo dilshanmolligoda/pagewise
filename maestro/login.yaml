@@ -1,0 +1,16 @@
+# E2E: login flow. Run against an installed preview/release build:
+#   maestro test maestro/login.yaml
+# The ids below must match the testID props you put on the inputs/button.
+appId: com.nethsara.pagewise
+---
+- launchApp:
+    clearState: true
+- tapOn:
+    id: "login-username"
+- inputText: "emilys"
+- tapOn:
+    id: "login-password"
+- inputText: "emilyspass"
+- tapOn:
+    id: "login-submit"
+- assertVisible: "Emily"
