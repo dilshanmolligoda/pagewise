@@ -5,4 +5,20 @@
  *
  * Build on: Day 2
  */
-export {};
+import type { AuthTokens } from '@/features/auth/types';
+import * as ExpoSecureStore from 'expo-secure-store';
+
+export { expoSecureStore };
+
+const expoSecureStore = {
+  saveTokens: async (tokens: AuthTokens) => {
+    await ExpoSecureStore.setItemAsync('authTokens', JSON.stringify(tokens));
+  },
+  loadTokens: async () => {
+    const tokens = await ExpoSecureStore.getItemAsync('authTokens');
+    return tokens ? JSON.parse(tokens) : null;
+  },
+  clearTokens: async () => {
+    await ExpoSecureStore.deleteItemAsync('authTokens');
+  },
+};
