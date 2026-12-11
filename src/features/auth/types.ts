@@ -4,4 +4,7 @@
  *
  * Build on: Day 2
  */
-export {};
+export type AuthTokens = {
+  accessToken: string;
+  refreshToken: string;
+};
