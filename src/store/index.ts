@@ -5,14 +5,17 @@
  * preloadedState: read favourites + theme from MMKV synchronously (no flicker on start).
  * Export RootState = ReturnType<typeof store.getState>, AppDispatch = typeof store.dispatch.
  *
- * Build on: Day 1
+ * Build on: Day 1 / Day 2
  */
 import { configureStore } from '@reduxjs/toolkit';
+
+import { dummyJsonApi } from '@/api/dummyJsonApi';
 
 import { rootReducer } from './rootReducer';
 
 export const store = configureStore({
-    reducer: rootReducer,
+  reducer: rootReducer,
+  middleware: (getDefaultMiddleware) => getDefaultMiddleware().concat(dummyJsonApi.middleware),
 });
 
 export type RootState = ReturnType<typeof store.getState>;
