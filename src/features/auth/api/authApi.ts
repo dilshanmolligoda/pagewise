@@ -5,33 +5,29 @@
  *   me: GET /auth/me (Bearer token)
  * 
  */
-import type { FetchBaseQueryError } from '@reduxjs/toolkit/query';
-import type { SerializedError } from '@reduxjs/toolkit';
+import { dummyJsonApi } from '@/api/dummyJsonApi';
+import type { AuthUser, LoginRequest, LoginResponse, RegisterRequest } from '@/features/auth/types';
 
-import { ERROR_MESSAGES } from '@/config/constants';
+export const authApi = dummyJsonApi.injectEndpoints({
+  endpoints: (build) => ({
+    login: build.mutation<LoginResponse, LoginRequest>({
+      query: (body) => ({
+        url: '/auth/login',
+        method: 'POST',
+        body: { ...body, expiresInMins: body.expiresInMins ?? 60 },
+      }),
+    }),
+    register: build.mutation<AuthUser, RegisterRequest>({
+      query: (body) => ({
+        url: '/users/add',
+        method: 'POST',
+        body,
+      }),
+    }),
+    me: build.query<AuthUser, void>({
+      query: () => '/auth/me',
+    }),
+  }),
+});
 
-type ApiError = FetchBaseQueryError | SerializedError | undefined;
-
-export function getErrorMessage(error: ApiError): string {
-    if (!error) {
-        return ERROR_MESSAGES.generic;
-    }
-
-    if ('status' in error) {
-        if (error.status === 'FETCH_ERROR') {
-            return ERROR_MESSAGES.network;
-        }
-        if (error.status === 'TIMEOUT_ERROR') {
-            return ERROR_MESSAGES.timeout;
-        }
-        if (typeof error.data === 'object' && error.data && 'message' in error.data) {
-            return String((error.data as { message: unknown }).message);
-        }
-    }
-
-    if ('message' in error && error.message) {
-        return error.message;
-    }
-
-    return ERROR_MESSAGES.generic;
-}
+export const { useLoginMutation, useRegisterMutation, useMeQuery, useLazyMeQuery } = authApi;
