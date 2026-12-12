@@ -2,23 +2,28 @@
  * Auth tokens ONLY, via expo-secure-store (iOS Keychain / Android Keystore).
  * saveTokens(tokens), loadTokens(): Promise<AuthTokens | null>, clearTokens().
  * Never put tokens in MMKV or AsyncStorage (marks are lost for that).
- *
- * Build on: Day 2
+ * 
  */
 import type { AuthTokens } from '@/features/auth/types';
-import * as ExpoSecureStore from 'expo-secure-store';
+import { SECURE_KEYS } from '@/config/constants';
+import * as SecureStore from 'expo-secure-store';
 
-export { expoSecureStore };
+export async function saveTokens(tokens: AuthTokens): Promise<void> {
+  await SecureStore.setItemAsync(SECURE_KEYS.authTokens, JSON.stringify(tokens));
+}
 
-const expoSecureStore = {
-  saveTokens: async (tokens: AuthTokens) => {
-    await ExpoSecureStore.setItemAsync('authTokens', JSON.stringify(tokens));
-  },
-  loadTokens: async () => {
-    const tokens = await ExpoSecureStore.getItemAsync('authTokens');
-    return tokens ? JSON.parse(tokens) : null;
-  },
-  clearTokens: async () => {
-    await ExpoSecureStore.deleteItemAsync('authTokens');
-  },
-};
+export async function loadTokens(): Promise<AuthTokens | null> {
+  const raw = await SecureStore.getItemAsync(SECURE_KEYS.authTokens);
+  if (!raw) {
+    return null;
+  }
+  try {
+    return JSON.parse(raw) as AuthTokens;
+  } catch {
+    return null;
+  }
+}
+
+export async function clearTokens(): Promise<void> {
+  await SecureStore.deleteItemAsync(SECURE_KEYS.authTokens);
+}
