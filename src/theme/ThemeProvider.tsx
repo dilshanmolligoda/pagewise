@@ -7,9 +7,11 @@
  * Build on: Day 1
  */
 import { DarkTheme, DefaultTheme, type Theme as NavigationTheme } from '@react-navigation/native';
-import { createContext, useMemo, useState, type ReactNode } from 'react';
+import { createContext, useMemo, type ReactNode } from 'react';
 import { useColorScheme } from 'react-native';
 
+import { setThemePreference } from '@/features/settings/settingsSlice';
+import { useAppDispatch, useAppSelector } from '@/store/hooks';
 import {
     themeColors,
     type ThemeColors,
@@ -33,7 +35,8 @@ type ThemeProviderProps = {
 
 export function ThemeProvider({ children }: ThemeProviderProps) {
     const systemScheme = useColorScheme();
-    const [preference, setPreference] = useState<ThemePreference>('system');
+    const dispatch = useAppDispatch();
+    const preference = useAppSelector((state) => state.settings.themePreference);
 
     const mode: ThemeMode =
         preference === 'system' ? (systemScheme === 'dark' ? 'dark' : 'light') : preference;
@@ -56,8 +59,16 @@ export function ThemeProvider({ children }: ThemeProviderProps) {
             },
         };
 
-        return { mode, colors, preference, setPreference, navigationTheme };
-    }, [mode, preference]);
+        return {
+            mode,
+            colors,
+            preference,
+            setPreference: (next) => {
+                dispatch(setThemePreference(next));
+            },
+            navigationTheme,
+        };
+    }, [mode, preference, dispatch]);
 
     return <ThemeContext.Provider value={value}>{children}</ThemeContext.Provider>;
 }
