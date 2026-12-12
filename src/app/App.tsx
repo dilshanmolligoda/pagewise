@@ -11,16 +11,24 @@
  *   </Provider>
  */
 import { StatusBar } from 'expo-status-bar';
+import { useEffect } from 'react';
 import { SafeAreaProvider } from 'react-native-safe-area-context';
 import { Provider } from 'react-redux';
 
+import { restoreSession } from '@/features/auth/authThunks';
 import { RootNavigator } from '@/navigation/RootNavigator';
 import { store } from '@/store';
+import { useAppDispatch } from '@/store/hooks';
 import { ThemeProvider } from '@/theme/ThemeProvider';
 import { useTheme } from '@/theme/useTheme';
 
 function AppContent() {
   const { mode } = useTheme();
+  const dispatch = useAppDispatch();
+
+  useEffect(() => {
+    void dispatch(restoreSession());
+  }, [dispatch]);
 
   return (
     <>
