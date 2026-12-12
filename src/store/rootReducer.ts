@@ -8,10 +8,13 @@ import { dummyJsonApi } from '@/api/dummyJsonApi';
 import { openLibraryApi } from '@/api/openLibraryApi';
 import { authReducer } from '@/features/auth/authSlice';
 import { favouritesReducer } from '@/features/favourites/favouritesSlice';
+import { pendingLinkReducer } from '@/features/sharing/pendingLinkSlice';
 
 export const rootReducer = combineReducers({
     auth: authReducer,
     favourites: favouritesReducer,
+    pendingLink: pendingLinkReducer,
     [dummyJsonApi.reducerPath]: dummyJsonApi.reducer,
     [openLibraryApi.reducerPath]: openLibraryApi.reducer,
 });
+
