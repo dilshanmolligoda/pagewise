@@ -7,6 +7,7 @@ import { Pressable, StyleSheet, Text, View } from 'react-native';
 
 import { BookCover } from '@/features/books/components/BookCover';
 import type { Book } from '@/features/books/types';
+import { FavouriteButton } from '@/features/favourites/components/FavouriteButton';
 import { MIN_TOUCH_TARGET, radius, spacing, typography } from '@/theme/tokens';
 import { useTheme } from '@/theme/useTheme';
 
@@ -44,6 +45,14 @@ function BookCardComponent({ book, onPress }: BookCardProps) {
                     <Text style={[typography.caption, { color: colors.textSecondary }]}>{book.year}</Text>
                 ) : null}
             </View>
+            <FavouriteButton
+                book={{
+                    workId: book.workId,
+                    title: book.title,
+                    authors: book.authors,
+                    coverUrl: book.coverUrl,
+                }}
+            />
         </Pressable>
     );
 }
@@ -59,6 +68,7 @@ const styles = StyleSheet.create({
         borderWidth: 1,
         borderRadius: radius.md,
         marginBottom: spacing.md,
+        alignItems: 'center',
     },
     content: {
         flex: 1,
