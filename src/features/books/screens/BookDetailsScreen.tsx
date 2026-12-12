@@ -18,6 +18,7 @@ import { FavouriteButton } from '@/features/favourites/components/FavouriteButto
 import type { BookDetailsScreenProps } from '@/navigation/types';
 import { spacing, typography } from '@/theme/tokens';
 import { useTheme } from '@/theme/useTheme';
+import { ShareButton } from '@/features/sharing/components/ShareButton';
 
 export function BookDetailsScreen({ route }: BookDetailsScreenProps) {
   const { workId } = route.params;
@@ -77,7 +78,7 @@ export function BookDetailsScreen({ route }: BookDetailsScreenProps) {
                 First published {data.year}
               </Text>
             ) : null}
-            <View style={styles.favourite}>
+            <View style={styles.actions}>
               <FavouriteButton
                 book={{
                   workId: data.workId,
@@ -86,6 +87,7 @@ export function BookDetailsScreen({ route }: BookDetailsScreenProps) {
                   coverUrl: data.coverUrl,
                 }}
               />
+              <ShareButton book={{ workId: data.workId, title: data.title }} />
             </View>
           </View>
         </View>
@@ -132,8 +134,11 @@ const styles = StyleSheet.create({
     flex: 1,
     justifyContent: 'center',
   },
-  favourite: {
+  actions: {
     marginTop: spacing.md,
+    flexDirection: 'row',
+    alignItems: 'center',
+    gap: spacing.sm,
     alignSelf: 'flex-start',
   },
 });
