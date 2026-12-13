@@ -9,7 +9,7 @@ import { ROUTES } from './routes';
  *
  * Tree:
  *   RootStack
- *   ├── Auth  → AuthStack  (Login, Register)            shown when signed out
+ *   ├── Auth  → AuthStack  (Welcome, Login, Register)   shown when signed out
  *   └── Main  → MainTabs                                 shown when signed in
  *        ├── HomeTab       → HomeStack       (Home → BookDetails)
  *        ├── FavouritesTab → FavouritesStack (Favourites → BookDetails)
@@ -20,6 +20,7 @@ import { ROUTES } from './routes';
 export type BookDetailsParams = { workId: string };
 
 export type AuthStackParamList = {
+  [ROUTES.WELCOME]: undefined;
   [ROUTES.LOGIN]: { registeredUsername?: string } | undefined;
   [ROUTES.REGISTER]: undefined;
 };

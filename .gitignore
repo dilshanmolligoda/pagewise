@@ -41,3 +41,6 @@ yarn-error.*
 /android
 
 SETUP.md
+
+# local AI tool config
+.claude/

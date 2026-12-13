@@ -7,4 +7,4 @@ export const DUMMYJSON_BASE_URL = 'https://dummyjson.com';
 export const API_TIMEOUT_MS = 10_000;
 
 /** Open Library asks apps to identify themselves. Put your own email here. */
-export const OPEN_LIBRARY_USER_AGENT = 'Pagewise/1.0 (your-email@example.com)';
+export const OPEN_LIBRARY_USER_AGENT = 'Pagewise/1.0 (dilshannm12345@gmail.com)';

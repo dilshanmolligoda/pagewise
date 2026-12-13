@@ -13,11 +13,11 @@ export default ({ config }: ConfigContext): ExpoConfig => ({
   userInterfaceStyle: 'automatic',
   ios: {
     ...config.ios,
-    bundleIdentifier: 'com.nethsara.pagewise',
+    bundleIdentifier: 'com.dilshan.pagewise',
   },
   android: {
     ...config.android,
-    package: 'com.nethsara.pagewise',
+    package: 'com.dilshan.pagewise',
   },
   plugins: Array.from(new Set([...(config.plugins ?? []), 'expo-secure-store'])),
 });
