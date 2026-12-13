@@ -1,7 +1,6 @@
 # Pagewise
 
 Discover books from Open Library and build your own reading list.
-IN3210 Mobile Applications Development, Assignment 2.
 
 - **Domain:** Books & Reading (Open Library API)
 - **Twist:** Share & deep link (`pagewise://book/<workId>`)
@@ -11,11 +10,9 @@ IN3210 Mobile Applications Development, Assignment 2.
 
 <!-- Node version, Android Studio/JDK, install, run, how to log in (emilys / emilyspass) -->
 
-## Screenshots
+## Demo video
 
-| Login | Home | Details | Favourites | Share & deep link | Dark mode |
-|---|---|---|---|---|---|
-| | | | | | |
+<!-- Add your demo video link here (≤ 3 minutes): app flow + narrated code walkthrough -->
 
 ## Architecture overview
 
