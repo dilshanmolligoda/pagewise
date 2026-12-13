@@ -6,6 +6,8 @@ appId: com.dilshan.pagewise
 - launchApp:
     clearState: true
 - tapOn:
+    id: "welcome-login"
+- tapOn:
     id: "login-username"
 - inputText: "emilys"
 - tapOn:
