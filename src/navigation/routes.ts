@@ -4,6 +4,7 @@ export const ROUTES = {
   AUTH: 'Auth',
   MAIN: 'Main',
   // Auth stack
+  WELCOME: 'Welcome',
   LOGIN: 'Login',
   REGISTER: 'Register',
   // Bottom tabs
