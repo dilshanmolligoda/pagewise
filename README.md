@@ -13,7 +13,7 @@ Discover books from Open Library and build your own reading list.
 **Requirements:** Node.js 20+ (LTS recommended), npm, and either Android Studio + JDK 17 (for a local build) or an [Expo EAS](https://expo.dev) account (for a cloud APK). A physical Android device or emulator is needed to run the app.
 
 ```bash
-git clone <your-repo-url>
+git clone https://github.com/dilshanmolligoda/pagewise.git
 cd pagewise
 npm install
 ```
@@ -42,7 +42,9 @@ npx eas-cli build --profile development --platform android
 npx expo start --dev-client
 ```
 
-Preview APK for testers/markers (no dev menu required for a release-style install):
+**Install the preview APK (markers):** [GitHub Releases — latest](https://github.com/dilshanmolligoda/pagewise/releases/latest) (download the `.apk` asset). Login: `emilys` / `emilyspass`.
+
+To rebuild that APK:
 
 ```bash
 npx eas-cli build --profile preview --platform android
